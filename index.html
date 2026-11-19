@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premios Vestidos de Gloria | Red Juvenil</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:#f8f3e8;font-family:Arial,sans-serif}
+header{text-align:center;padding:48px 18px 35px;background:radial-gradient(ellipse at top,#55401b,#17130e 65%,#101010)}
+.logo{font-size:13px;letter-spacing:5px;color:#d7b66a}
+h1{font-family:Georgia,serif;color:#e9ca82;font-size:36px;line-height:1.15;margin:22px 0 10px}
+.subtitle{letter-spacing:4px;font-size:14px}
+header p{color:#c9c0ad;font-size:14px;line-height:1.6}
+.line{width:75px;height:2px;background:#c5a052;margin:25px auto}
+main{max-width:850px;margin:auto;padding:22px 16px}
+.intro{text-align:center;color:#c9c0ad;line-height:1.6;font-size:14px}
+.category{margin:28px 0;padding:20px 15px;border:1px solid #66532d;border-radius:14px;background:#191919}
+.category h2{text-align:center;color:#e6c578;font-family:Georgia,serif;font-size:23px}
+.category p{text-align:center;color:#aaa;font-size:13px}
+.nominees{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.nominee{background:#25221c;border:2px solid transparent;border-radius:12px;padding:8px 5px;text-align:center;cursor:pointer;color:white}
+.nominee.selected{border-color:#e7c477;background:#3a3020}
+.nominee img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px}
+.nominee strong{display:block;font-size:13px;margin:10px 0}
+.nominee small{color:#c5a052}
+button{background:linear-gradient(120deg,#a77d31,#e9ce87);border:0;border-radius:9px;padding:15px 20px;color:#17120a;font-weight:bold;font-size:15px;width:100%;cursor:pointer}
+button:disabled{opacity:.4}
+#review{display:none;background:#211d16;border:1px solid #c5a052;padding:20px;border-radius:12px;margin:25px 0}
+#review h2{color:#e9ca82}
+#review p{line-height:1.6;color:#ddd}
+footer{text-align:center;padding:35px 15px;color:#9b8b68;font-size:12px;letter-spacing:2px}
+@media(max-width:390px){h1{font-size:29px}.nominee strong{font-size:11px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">RED JUVENIL PRESENTA</div>
+ <div class="line"></div>
+ <h1>PREMIOS<br>VESTIDOS DE GLORIA</h1>
+ <div class="subtitle">NOCHE DE GALA</div>
+ <div class="line"></div>
+ <p>Una noche para celebrar, reconocer<br>y compartir juntos.</p>
+</header>
+
+<main>
+ <div class="intro">
+  <h2 style="color:#e8c77e;font-family:Georgia">¡Bienvenidos!</h2>
+  Selecciona a tus favoritos en cada categoría.<br>
+  Podrás revisar tus elecciones antes de confirmar.
+ </div>
+
+ <div id="categories"></div>
+
+ <button onclick="showReview()">REVISAR MI VOTACIÓN</button>
+
+ <section id="review">
+  <h2>Tu selección</h2>
+  <div id="summary"></div>
+  <p>Revisa que tus elecciones sean correctas.</p>
+  <button onclick="editVotes()">MODIFICAR RESPUESTAS</button>
+  <p style="font-size:12px;text-align:center">Demostración: todavía no se envían votos reales.</p>
+ </section>
+</main>
+
+<footer>
+ PREMIOS VESTIDOS DE GLORIA<br><br>
+ RED JUVENIL · EDICIÓN 2026
+</footer>
+
+<script>
+const categories=[
+ {name:"El más alegre",people:[
+  ["Daniel","https://i.pravatar.cc/200?img=12"],
+  ["Samuel","https://i.pravatar.cc/200?img=13"],
+  ["David","https://i.pravatar.cc/200?img=14"]
+ ]},
+ {name:"El más servicial",people:[
+  ["Andrea","https://i.pravatar.cc/200?img=47"],
+  ["Sofía","https://i.pravatar.cc/200?img=44"],
+  ["Valeria","https://i.pravatar.cc/200?img=49"]
+ ]},
+ {name:"El más participativo",people:[
+  ["Carlos","https://i.pravatar.cc/200?img=15"],
+  ["Miguel","https://i.pravatar.cc/200?img=16"],
+  ["José","https://i.pravatar.cc/200?img=18"]
+ ]}
+];
+
+let votes={};
+
+function render(){
+ const root=document.getElementById("categories");
+ root.innerHTML="";
+ categories.forEach((cat,i)=>{
+  let section=document.createElement("section");
+  section.className="category";
+  section.innerHTML=`<h2>${cat.name}</h2><p>Selecciona un nominado</p>`;
+  let grid=document.createElement("div");
+  grid.className="nominees";
+  cat.people.forEach((person,j)=>{
+   let card=document.createElement("div");
+   card.className="nominee"+(votes[i]===j?" selected":"");
+   card.innerHTML=`<img src="${person[1]}" alt="Fotografía ilustrativa"><strong>${person[0]}</strong><small>${votes[i]===j?"✓ SELECCIONADO":"ELEGIR"}</small>`;
+   card.onclick=()=>{votes[i]=j;render()};
+   grid.appendChild(card);
+  });
+  section.appendChild(grid);
+  root.appendChild(section);
+ });
+}
+function showReview(){
+ if(Object.keys(votes).length!==categories.length){
+  alert("Debes seleccionar un nominado en cada categoría.");
+  return;
+ }
+ document.getElementById("summary").innerHTML=categories.map((cat,i)=>
+  `<p><b>${cat.name}:</b> ${cat.people[votes[i]][0]}</p>`
+ ).join("");
+ document.getElementById("review").style.display="block";
+ document.getElementById("review").scrollIntoView({behavior:"smooth"});
+}
+function editVotes(){
+ document.getElementById("review").style.display="none";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+render();
+</script>
+</body>
+</html>
