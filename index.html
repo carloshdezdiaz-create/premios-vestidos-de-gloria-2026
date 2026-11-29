@@ -1,131 +1,43 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Premios Vestidos de Gloria | Red Juvenil</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100b16">
+<title>Premios Vestidos de Gloria | Red Juvenil 2026</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#101010;color:#f8f3e8;font-family:Arial,sans-serif}
-header{text-align:center;padding:48px 18px 35px;background:radial-gradient(ellipse at top,#55401b,#17130e 65%,#101010)}
-.logo{font-size:13px;letter-spacing:5px;color:#d7b66a}
-h1{font-family:Georgia,serif;color:#e9ca82;font-size:36px;line-height:1.15;margin:22px 0 10px}
-.subtitle{letter-spacing:4px;font-size:14px}
-header p{color:#c9c0ad;font-size:14px;line-height:1.6}
-.line{width:75px;height:2px;background:#c5a052;margin:25px auto}
-main{max-width:850px;margin:auto;padding:22px 16px}
-.intro{text-align:center;color:#c9c0ad;line-height:1.6;font-size:14px}
-.category{margin:28px 0;padding:20px 15px;border:1px solid #66532d;border-radius:14px;background:#191919}
-.category h2{text-align:center;color:#e6c578;font-family:Georgia,serif;font-size:23px}
-.category p{text-align:center;color:#aaa;font-size:13px}
-.nominees{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.nominee{background:#25221c;border:2px solid transparent;border-radius:12px;padding:8px 5px;text-align:center;cursor:pointer;color:white}
-.nominee.selected{border-color:#e7c477;background:#3a3020}
-.nominee img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px}
-.nominee strong{display:block;font-size:13px;margin:10px 0}
-.nominee small{color:#c5a052}
-button{background:linear-gradient(120deg,#a77d31,#e9ce87);border:0;border-radius:9px;padding:15px 20px;color:#17120a;font-weight:bold;font-size:15px;width:100%;cursor:pointer}
-button:disabled{opacity:.4}
-#review{display:none;background:#211d16;border:1px solid #c5a052;padding:20px;border-radius:12px;margin:25px 0}
-#review h2{color:#e9ca82}
-#review p{line-height:1.6;color:#ddd}
-footer{text-align:center;padding:35px 15px;color:#9b8b68;font-size:12px;letter-spacing:2px}
-@media(max-width:390px){h1{font-size:29px}.nominee strong{font-size:11px}}
-</style>
-</head>
+:root{--gold:#e5c56f;--gold2:#b98932;--purple:#6d36a0;--ink:#09080d;--panel:#15121b;--muted:#c8bfce}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#38204f 0,#100b16 38%,#08070b 100%);color:#fff;font-family:Arial,Helvetica,sans-serif}
+.hero{max-width:1100px;margin:auto;padding:0 14px}.hero img{display:block;width:100%;height:auto;max-height:560px;object-fit:cover;object-position:center top;border-radius:0 0 18px 18px;box-shadow:0 14px 55px #0009}
+main{width:min(900px,calc(100% - 28px));margin:28px auto 45px}.intro{text-align:center;margin:24px auto 30px;max-width:700px}.eyebrow{color:var(--gold);letter-spacing:4px;font-size:12px;font-weight:bold}.intro h1{font: bold clamp(26px,5vw,40px) Georgia,serif;margin:10px 0;color:#f4d98c}.intro p{color:var(--muted);line-height:1.6;margin:8px 0}
+.status{display:inline-block;border:1px solid #4f9a69;color:#a9e5b8;border-radius:30px;padding:7px 13px;font-size:12px;letter-spacing:1px;margin-top:8px}
+.category{background:linear-gradient(145deg,#191521,#100e15);border:1px solid #80652f;border-radius:16px;padding:22px;margin:18px 0;box-shadow:0 10px 28px #0005}.category h2{font: bold 25px Georgia,serif;color:var(--gold);margin:0 0 9px}.category .desc{color:#d2cbd7;line-height:1.55;font-size:14px;margin:0 0 20px}.field{margin:14px 0}.field label{display:block;font-weight:bold;font-size:14px;margin-bottom:8px;color:#f4e8c9}.field input{width:100%;background:#24212a;color:#fff;border:1px solid #77717e;border-radius:10px;padding:15px 14px;font-size:16px;outline:none}.field input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #e5c56f22}.number{color:var(--gold);margin-right:7px}
+.actions{display:grid;gap:12px;margin-top:25px}.btn{border:0;border-radius:12px;padding:16px 20px;font-weight:bold;font-size:16px;cursor:pointer}.primary{background:linear-gradient(110deg,#b8872d,#f1d47e,#c39337);color:#171018}.secondary{background:#26212e;color:#fff;border:1px solid #8a6a34}.review{display:none;background:#17131d;border:1px solid var(--gold);border-radius:16px;padding:22px;margin-top:24px}.review h2{color:var(--gold);font-family:Georgia,serif}.review-item{padding:12px 0;border-bottom:1px solid #403747}.review-item:last-child{border:0}.review-item strong{display:block;color:#f2d98f;margin-bottom:5px}.review-item span{color:#e5deeb;font-size:14px;line-height:1.5}.note{font-size:12px;color:#a99eae;line-height:1.5;text-align:center;margin:16px auto;max-width:680px}footer{text-align:center;padding:25px 15px 35px;border-top:1px solid #44344f;color:#c7b8d0;font-size:13px}footer strong{color:var(--gold)}
+@media(min-width:760px){.hero{padding:0 24px}.category{padding:26px 30px}.actions{grid-template-columns:1fr 1fr}}
+</style></head>
 <body>
-<header>
- <div class="logo">RED JUVENIL PRESENTA</div>
- <div class="line"></div>
- <h1>PREMIOS<br>VESTIDOS DE GLORIA</h1>
- <div class="subtitle">NOCHE DE GALA</div>
- <div class="line"></div>
- <p>Una noche para celebrar, reconocer<br>y compartir juntos.</p>
-</header>
-
+<div class="hero"><img src="assets/encabezado.png" alt="Premios Vestidos de Gloria, Red Juvenil 2026"></div>
 <main>
- <div class="intro">
-  <h2 style="color:#e8c77e;font-family:Georgia">¡Bienvenidos!</h2>
-  Selecciona a tus favoritos en cada categoría.<br>
-  Podrás revisar tus elecciones antes de confirmar.
- </div>
-
- <div id="categories"></div>
-
- <button onclick="showReview()">REVISAR MI VOTACIÓN</button>
-
- <section id="review">
-  <h2>Tu selección</h2>
-  <div id="summary"></div>
-  <p>Revisa que tus elecciones sean correctas.</p>
-  <button onclick="editVotes()">MODIFICAR RESPUESTAS</button>
-  <p style="font-size:12px;text-align:center">Demostración: todavía no se envían votos reales.</p>
- </section>
+<section class="intro"><div class="eyebrow">RED JUVENIL · EDICIÓN 2026</div><h1>¡Bienvenido a la votación!</h1><p>Participa reconociendo a jóvenes que inspiran, sirven y hacen crecer nuestra comunidad. En cada categoría escribe <b>un nombre</b> y el <b>sector</b> al que pertenece.</p><span class="status">VOTACIÓN ABIERTA · SIN REGISTRO</span></section>
+<form id="voteForm" novalidate><div id="categories"></div>
+<div class="actions"><button class="btn primary" type="button" id="reviewBtn">REVISAR MI VOTACIÓN</button><button class="btn secondary" type="reset" id="clearBtn">LIMPIAR RESPUESTAS</button></div></form>
+<section class="review" id="review"><h2>Revisa tus respuestas</h2><div id="summary"></div><p class="note">Esta vista previa todavía no envía ni almacena votos. La conexión a la base de datos se incorporará en la siguiente etapa.</p><div class="actions"><button class="btn secondary" type="button" id="editBtn">MODIFICAR RESPUESTAS</button><button class="btn primary" type="button" id="confirmBtn">CONFIRMAR (VISTA PREVIA)</button></div></section>
+<p class="note">La votación es abierta y no requiere códigos ni cuentas. Al ser anónima, no es posible garantizar un solo envío por persona.</p>
 </main>
-
-<footer>
- PREMIOS VESTIDOS DE GLORIA<br><br>
- RED JUVENIL · EDICIÓN 2026
-</footer>
-
+<footer><strong>PREMIOS VESTIDOS DE GLORIA</strong><br><br>RED JUVENIL 2026 · VOTA · CELEBRA · COMPARTE<br><br><i>“Porque para Dios, tú también eres parte de su gran historia”.</i><br>Jeremías 29:11</footer>
 <script>
 const categories=[
- {name:"El más alegre",people:[
-  ["Daniel","https://i.pravatar.cc/200?img=12"],
-  ["Samuel","https://i.pravatar.cc/200?img=13"],
-  ["David","https://i.pravatar.cc/200?img=14"]
- ]},
- {name:"El más servicial",people:[
-  ["Andrea","https://i.pravatar.cc/200?img=47"],
-  ["Sofía","https://i.pravatar.cc/200?img=44"],
-  ["Valeria","https://i.pravatar.cc/200?img=49"]
- ]},
- {name:"El más participativo",people:[
-  ["Carlos","https://i.pravatar.cc/200?img=15"],
-  ["Miguel","https://i.pravatar.cc/200?img=16"],
-  ["José","https://i.pravatar.cc/200?img=18"]
- ]}
+{name:'Joven destacado',description:'Reconoce a aquel joven que sobresale por su participación, compromiso, dedicación y ejemplo dentro de la Red Juvenil, demostrando entusiasmo y disposición para contribuir al crecimiento de su comunidad.'},
+{name:'Liderazgo juvenil',description:'Reconoce a quien inspira, guía y motiva a otros jóvenes, demostrando responsabilidad, iniciativa y capacidad para trabajar en equipo, siendo una influencia positiva dentro de su sector.'},
+{name:'Espíritu de servicio',description:'Reconoce a quien demuestra un corazón dispuesto para servir a Dios y a los demás, destacando por su entrega, humildad, colaboración y compromiso con las actividades de la Red Juvenil.'},
+{name:'Corazón de compañero',description:'Reconoce a aquel joven que se distingue por su amistad, compañerismo, empatía y solidaridad, siempre dispuesto a apoyar, escuchar y fomentar la unidad entre los jóvenes.'},
+{name:'El más elegante',description:'Reconoce al joven que destaca por su elegancia, porte, estilo y presentación personal, demostrando distinción y seguridad durante la celebración de Premios Vestidos de Gloria 2026.'},
+{name:'La más elegante',description:'Reconoce a la joven que destaca por su elegancia, porte, estilo y presentación personal, demostrando distinción y seguridad durante la celebración de Premios Vestidos de Gloria 2026.'}
 ];
-
-let votes={};
-
-function render(){
- const root=document.getElementById("categories");
- root.innerHTML="";
- categories.forEach((cat,i)=>{
-  let section=document.createElement("section");
-  section.className="category";
-  section.innerHTML=`<h2>${cat.name}</h2><p>Selecciona un nominado</p>`;
-  let grid=document.createElement("div");
-  grid.className="nominees";
-  cat.people.forEach((person,j)=>{
-   let card=document.createElement("div");
-   card.className="nominee"+(votes[i]===j?" selected":"");
-   card.innerHTML=`<img src="${person[1]}" alt="Fotografía ilustrativa"><strong>${person[0]}</strong><small>${votes[i]===j?"✓ SELECCIONADO":"ELEGIR"}</small>`;
-   card.onclick=()=>{votes[i]=j;render()};
-   grid.appendChild(card);
-  });
-  section.appendChild(grid);
-  root.appendChild(section);
- });
-}
-function showReview(){
- if(Object.keys(votes).length!==categories.length){
-  alert("Debes seleccionar un nominado en cada categoría.");
-  return;
- }
- document.getElementById("summary").innerHTML=categories.map((cat,i)=>
-  `<p><b>${cat.name}:</b> ${cat.people[votes[i]][0]}</p>`
- ).join("");
- document.getElementById("review").style.display="block";
- document.getElementById("review").scrollIntoView({behavior:"smooth"});
-}
-function editVotes(){
- document.getElementById("review").style.display="none";
- window.scrollTo({top:0,behavior:"smooth"});
-}
-render();
-</script>
-</body>
-</html>
+const root=document.getElementById('categories');
+categories.forEach((cat,i)=>{const section=document.createElement('section');section.className='category';const h=document.createElement('h2');h.textContent=`${i+1}. ${cat.name}`;const p=document.createElement('p');p.className='desc';p.textContent=cat.description;section.append(h,p);[['Nombre del participante','Nombre completo'],['Sector','Escribe el sector al que pertenece']].forEach(([label,placeholder],j)=>{const wrap=document.createElement('div');wrap.className='field';const lab=document.createElement('label');lab.htmlFor=`c${i}-${j}`;lab.innerHTML=`<span class="number">${j+1}.</span>${label}`;const input=document.createElement('input');input.id=`c${i}-${j}`;input.name=`c${i}-${j}`;input.type='text';input.maxLength=100;input.required=true;input.autocomplete='off';input.placeholder=placeholder;wrap.append(lab,input);section.append(wrap)});root.append(section)});
+const review=document.getElementById('review');
+document.getElementById('reviewBtn').addEventListener('click',()=>{const data=[];let firstInvalid=null;categories.forEach((cat,i)=>{const name=document.getElementById(`c${i}-0`),sector=document.getElementById(`c${i}-1`);if(!name.value.trim()||!sector.value.trim())firstInvalid=firstInvalid||(!name.value.trim()?name:sector);data.push({category:cat.name,name:name.value.trim(),sector:sector.value.trim()})});if(firstInvalid){firstInvalid.focus();firstInvalid.scrollIntoView({behavior:'smooth',block:'center'});alert('Completa el nombre y el sector en las seis categorías para revisar tu votación.');return}const summary=document.getElementById('summary');summary.replaceChildren();data.forEach(item=>{const div=document.createElement('div');div.className='review-item';const strong=document.createElement('strong');strong.textContent=item.category;const span=document.createElement('span');span.textContent=`Nombre: ${item.name} · Sector: ${item.sector}`;div.append(strong,span);summary.append(div)});review.style.display='block';review.scrollIntoView({behavior:'smooth',block:'start'})});
+document.getElementById('editBtn').addEventListener('click',()=>{review.style.display='none';document.getElementById('voteForm').scrollIntoView({behavior:'smooth'})});
+document.getElementById('confirmBtn').addEventListener('click',()=>alert('Esta es una vista previa del formulario. La recepción de votos se habilitará al conectar la base de datos.'));
+document.getElementById('clearBtn').addEventListener('click',()=>{review.style.display='none'});
+</script></body></html>
