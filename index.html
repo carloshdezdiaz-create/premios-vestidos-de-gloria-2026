@@ -1,261 +1,135 @@
- 
 <!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#100b16">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="Votación de Premios Vestidos de Gloria, Red Juvenil 2026.">
 <title>Premios Vestidos de Gloria | Red Juvenil 2026</title>
-
 <style>
-:root{
---gold:#e5c56f;
---gold2:#b98932;
---purple:#6d36a0;
---ink:#09080d;
---panel:#15121b;
---muted:#c8bfce
-}
+:root{--black:#080808;--panel:#111;--panel2:#181818;--white:#fff;--soft:#d8d8d8;--gold:#d8ad45;--gold-light:#f7df91;--gold-dark:#8f681e;--line:#60491e;--muted:#aaa}
 *{box-sizing:border-box}
-body{
-margin:0;
-background:radial-gradient(ellipse at 50% 0,#38204f 0,#100b16 38%,#08070b 100%);
-color:#fff;
-font-family:Arial,Helvetica,sans-serif
-}
-.hero{max-width:1100px;margin:auto;padding:0 14px}
-.hero img{
-display:block;width:100%;height:auto;max-height:560px;
-object-fit:cover;object-position:center top;
-border-radius:0 0 18px 18px;
-box-shadow:0 14px 55px #0009
-}
-main{width:min(900px,calc(100% - 28px));margin:28px auto 45px}
-.intro{text-align:center;margin:24px auto 30px;max-width:700px}
-.eyebrow{color:var(--gold);letter-spacing:4px;font-size:12px;font-weight:bold}
-.intro h1{font:bold clamp(26px,5vw,40px) Georgia,serif;margin:10px 0;color:#f4d98c}
-.intro p{color:var(--muted);line-height:1.6;margin:8px 0}
-.status{
-display:inline-block;border:1px solid #4f9a69;color:#a9e5b8;
-border-radius:30px;padding:7px 13px;font-size:12px;
-letter-spacing:1px;margin-top:8px
-}
-.category{
-background:linear-gradient(145deg,#191521,#100e15);
-border:1px solid #80652f;border-radius:16px;
-padding:22px;margin:18px 0;box-shadow:0 10px 28px #0005
-}
-.category h2{font:bold 25px Georgia,serif;color:var(--gold);margin:0 0 9px}
-.category .desc{color:#d2cbd7;line-height:1.55;font-size:14px;margin:0 0 20px}
-.field{margin:14px 0}
-.field label{display:block;font-weight:bold;font-size:14px;margin-bottom:8px;color:#f4e8c9}
-.field input{
-width:100%;background:#24212a;color:#fff;
-border:1px solid #77717e;border-radius:10px;
-padding:15px 14px;font-size:16px;outline:none
-}
-.field input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #e5c56f22}
-.number{color:var(--gold);margin-right:7px}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#29231a 0,#111 34%,#050505 78%);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+.hero{width:min(1200px,100%);margin:0 auto;padding:0 12px}
+.hero img{display:block;width:100%;height:auto;border:1px solid #6d521d;border-top:0;border-radius:0 0 18px 18px;box-shadow:0 18px 60px #000b}
+main{width:min(900px,calc(100% - 28px));margin:30px auto 54px}
+.intro{text-align:center;margin:0 auto 30px;max-width:720px}
+.eyebrow{color:var(--gold-light);font-size:11px;font-weight:700;letter-spacing:4px}
+.intro h1{font:700 clamp(27px,5vw,42px)/1.15 Georgia,serif;color:var(--gold-light);margin:12px 0}
+.intro p{color:#ddd;line-height:1.65;margin:8px 0}
+.status{display:inline-block;margin-top:12px;padding:8px 14px;border:1px solid var(--gold-dark);border-radius:30px;color:var(--gold-light);font-size:11px;font-weight:bold;letter-spacing:1.4px}
+.category{position:relative;overflow:hidden;background:linear-gradient(145deg,#1c1a16,#0d0d0d 70%);border:1px solid var(--gold-dark);border-radius:17px;padding:22px;margin:18px 0;box-shadow:0 12px 30px #0008}
+.category:before{content:"";position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,transparent,var(--gold-light),transparent)}
+.category-head{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.number{font:700 30px Georgia,serif;color:var(--gold)}
+.category h2{font:700 clamp(21px,4vw,27px) Georgia,serif;color:var(--gold-light);margin:0}
+.desc{color:#cfcfcf;line-height:1.55;font-size:14px;margin:8px 0 18px}
+.candidates{display:grid;gap:10px}
+.candidate{display:flex;align-items:center;gap:12px;min-height:64px;padding:13px 14px;border:1px solid #49402e;border-radius:12px;background:#0a0a0a;cursor:pointer;transition:border-color .15s,background .15s}
+.candidate:has(input:checked){border-color:var(--gold-light);background:linear-gradient(100deg,#332714,#111);box-shadow:0 0 0 1px #d8ad4533}
+.candidate input{width:20px;height:20px;accent-color:var(--gold);flex:0 0 auto}
+.candidate-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
+.candidate-name{font-weight:700;color:#fff;overflow-wrap:anywhere}
+.candidate-sector{font-size:12px;color:#bdb6a8}
+.empty{color:#d6c28d;font-size:13px;padding:13px;border:1px dashed #8f681e;border-radius:10px;background:#0b0b0b}
 .actions{display:grid;gap:12px;margin-top:25px}
-.btn{border:0;border-radius:12px;padding:16px 20px;font-weight:bold;font-size:16px;cursor:pointer}
-.primary{background:linear-gradient(110deg,#b8872d,#f1d47e,#c39337);color:#171018}
-.secondary{background:#26212e;color:#fff;border:1px solid #8a6a34}
-.review{display:none;background:#17131d;border:1px solid var(--gold);border-radius:16px;padding:22px;margin-top:24px}
-.review h2{color:var(--gold);font-family:Georgia,serif}
-.review-item{padding:12px 0;border-bottom:1px solid #403747}
+.btn{border:0;border-radius:11px;padding:16px 18px;font-weight:800;font-size:14px;letter-spacing:.5px;cursor:pointer}
+.primary{background:linear-gradient(110deg,#9b7022,#f6d982,#b8862d);color:#15110a}
+.secondary{background:#171717;color:#fff;border:1px solid #7b602d}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.review{display:none;background:#101010;border:1px solid var(--gold);border-radius:16px;padding:22px;margin-top:24px}
+.review h2{font:700 25px Georgia,serif;color:var(--gold-light);margin-top:0}
+.review-item{padding:12px 0;border-bottom:1px solid #383027}
 .review-item:last-child{border:0}
-.review-item strong{display:block;color:#f2d98f;margin-bottom:5px}
-.review-item span{color:#e5deeb;font-size:14px;line-height:1.5}
-.note{font-size:12px;color:#a99eae;line-height:1.5;text-align:center;margin:16px auto;max-width:680px}
-
-footer{
-text-align:center;
-padding:35px 15px 42px;
-border-top:1px solid #80652f;
-color:#c7b8d0;
-font-size:15px;
-line-height:1.6;
-background:linear-gradient(180deg,#100b16,#09070c)
-}
-footer strong{
-display:inline-block;
-color:var(--gold);
-font-family:Georgia,serif;
-font-size:clamp(23px,5vw,32px);
-letter-spacing:2px;
-line-height:1.3;
-margin-bottom:8px
-}
-footer .footer-tagline{
-font-size:clamp(15px,3.5vw,19px);
-font-weight:bold;
-letter-spacing:1.5px;
-color:#f1d98f
-}
-footer .verse{
-display:block;
-font-family:Georgia,serif;
-font-size:clamp(17px,3.8vw,21px);
-font-style:italic;
-color:#fff;
-margin-top:12px
-}
-footer .reference{
-display:block;
-font-size:15px;
-color:var(--gold);
-font-weight:bold;
-letter-spacing:1px;
-margin-top:5px
-}
-
-@media(min-width:760px){
-.hero{padding:0 24px}
-.category{padding:26px 30px}
-.actions{grid-template-columns:1fr 1fr}
-}
+.review-item strong{display:block;color:var(--gold-light);margin-bottom:5px}
+.review-item span{color:#eee;font-size:14px;line-height:1.5}
+.note{font-size:12px;color:#b9b1a3;line-height:1.55;text-align:center;margin:17px auto;max-width:680px}
+footer{text-align:center;padding:34px 15px 42px;border-top:1px solid var(--gold-dark);color:#ddd;background:linear-gradient(180deg,#111,#050505);line-height:1.7}
+footer strong{display:block;color:var(--gold-light);font:700 clamp(23px,5vw,33px) Georgia,serif;letter-spacing:2px}
+footer .tagline{font-size:12px;font-weight:bold;letter-spacing:2px;color:var(--gold)}
+footer .verse{display:block;font:italic 17px Georgia,serif;color:#fff;margin-top:12px}
+footer .reference{display:block;color:var(--gold-light);font-weight:bold;font-size:13px;letter-spacing:1px}
+@media(min-width:700px){.hero{padding:0 22px}.category{padding:26px 30px}.candidates{grid-template-columns:1fr 1fr 1fr}.candidate{align-items:flex-start}.actions{grid-template-columns:1fr 1fr}}
+@media(max-width:430px){.hero{padding:0}.hero img{border-radius:0 0 12px 12px}.category{padding:18px}.candidate{padding:12px}}
 </style>
 </head>
-
 <body>
-<div class="hero">
-<img src="assets/encabezado.png" alt="Premios Vestidos de Gloria, Red Juvenil 2026">
-</div>
-
+<header class="hero"><img src="assets/encabezado-negro-dorado.png" alt="Premios Vestidos de Gloria, Red Juvenil 2026. Cuatro categorías de premiación."></header>
 <main>
 <section class="intro">
 <div class="eyebrow">RED JUVENIL · EDICIÓN 2026</div>
-<h1>¡Bienvenido a la votación!</h1>
-<p>Participa reconociendo a jóvenes que inspiran, sirven y hacen crecer nuestra comunidad. En cada categoría escribe <b>un nombre</b> y el <b>sector</b> al que pertenece.</p>
-<span class="status">VOTACIÓN ABIERTA · SIN REGISTRO</span>
+<h1>¡Tu voto hace la diferencia!</h1>
+<p>En cada categoría elige a <b>un solo finalista</b>. Puedes votar en las cuatro categorías antes de revisar y confirmar tu selección.</p>
+<span class="status">UNA ELECCIÓN POR CATEGORÍA</span>
 </section>
-
-<form id="voteForm" novalidate>
+<form id="voteForm">
 <div id="categories"></div>
 <div class="actions">
 <button class="btn primary" type="button" id="reviewBtn">REVISAR MI VOTACIÓN</button>
-<button class="btn secondary" type="reset" id="clearBtn">LIMPIAR RESPUESTAS</button>
+<button class="btn secondary" type="reset" id="clearBtn">LIMPIAR SELECCIONES</button>
 </div>
 </form>
-
-<section class="review" id="review">
-<h2>Revisa tus respuestas</h2>
+<section class="review" id="review" aria-live="polite">
+<h2>Revisa tus elecciones</h2>
 <div id="summary"></div>
-<p class="note">Esta vista previa todavía no envía ni almacena votos. La conexión a la base de datos se incorporará en la siguiente etapa.</p>
+<p class="note">Esta es una vista de demostración: los votos todavía no se envían ni se guardan. La conexión segura a la base de datos y el control para limitar la participación se configurarán antes de abrir la votación del evento.</p>
 <div class="actions">
-<button class="btn secondary" type="button" id="editBtn">MODIFICAR RESPUESTAS</button>
-<button class="btn primary" type="button" id="confirmBtn">CONFIRMAR (VISTA PREVIA)</button>
+<button class="btn secondary" type="button" id="editBtn">REGRESAR Y EDITAR</button>
+<button class="btn primary" type="button" id="confirmBtn">CONFIRMAR (DEMO)</button>
 </div>
 </section>
+<p class="note">Los nombres y sectores de los finalistas se cargarán cuando termine la encuesta presencial.</p>
 </main>
-
 <footer>
 <strong>PREMIOS VESTIDOS DE GLORIA</strong>
-<div class="footer-tagline">RED JUVENIL 2026 · VOTA · CELEBRA · COMPARTE</div>
+<div class="tagline">RED JUVENIL 2026 · VOTA · CELEBRA · COMPARTE</div>
 <span class="verse">“Porque para Dios, tú también eres parte de su gran historia”.</span>
 <span class="reference">JEREMÍAS 29:11</span>
 </footer>
-
 <script>
-const categories=[
-{name:'Joven destacado',description:'Reconoce a aquel joven que sobresale por su participación, compromiso, dedicación y ejemplo dentro de la Red Juvenil, demostrando entusiasmo y disposición para contribuir al crecimiento de su comunidad.'},
-{name:'Liderazgo juvenil',description:'Reconoce a quien inspira, guía y motiva a otros jóvenes, demostrando responsabilidad, iniciativa y capacidad para trabajar en equipo, siendo una influencia positiva dentro de su sector.'},
-{name:'Espíritu de servicio',description:'Reconoce a quien demuestra un corazón dispuesto para servir a Dios y a los demás, destacando por su entrega, humildad, colaboración y compromiso con las actividades de la Red Juvenil.'},
-{name:'Corazón de compañero',description:'Reconoce a aquel joven que se distingue por su amistad, compañerismo, empatía y solidaridad, siempre dispuesto a apoyar, escuchar y fomentar la unidad entre los jóvenes.'},
-{name:'El más elegante',description:'Reconoce al joven que destaca por su elegancia, porte, estilo y presentación personal, demostrando distinción y seguridad durante la celebración de Premios Vestidos de Gloria 2026.'},
-{name:'La más elegante',description:'Reconoce a la joven que destaca por su elegancia, porte, estilo y presentación personal, demostrando distinción y seguridad durante la celebración de Premios Vestidos de Gloria 2026.'}
+/*
+  PARA CARGAR A LOS FINALISTAS:
+  Sustituye los textos "Finalista 1", "Finalista 2" y "Finalista 3"
+  por los nombres reales. Actualiza también el sector de cada persona.
+  No cambies los identificadores ni la estructura del arreglo.
+*/
+const categories = [
+ {name:'Mejor outfit (hombre)',description:'Reconoce al participante que destaca por su estilo, combinación de prendas, porte y presentación personal.',finalists:[{name:'Finalista 1',sector:'Sector por confirmar'},{name:'Finalista 2',sector:'Sector por confirmar'},{name:'Finalista 3',sector:'Sector por confirmar'}]},
+ {name:'Mejor outfit (mujer)',description:'Reconoce a la participante que destaca por su estilo, combinación de prendas, porte y presentación personal.',finalists:[{name:'Finalista 1',sector:'Sector por confirmar'},{name:'Finalista 2',sector:'Sector por confirmar'},{name:'Finalista 3',sector:'Sector por confirmar'}]},
+ {name:'El joven más destacado',description:'Reconoce al joven que sobresale por su participación, compromiso, actitud y aportación positiva a la Red Juvenil.',finalists:[{name:'Finalista 1',sector:'Sector por confirmar'},{name:'Finalista 2',sector:'Sector por confirmar'},{name:'Finalista 3',sector:'Sector por confirmar'}]},
+ {name:'La mejor sonrisa',description:'Reconoce a la persona cuya sonrisa transmite alegría, calidez y buena energía durante la celebración.',finalists:[{name:'Finalista 1',sector:'Sector por confirmar'},{name:'Finalista 2',sector:'Sector por confirmar'},{name:'Finalista 3',sector:'Sector por confirmar'}]}
 ];
-
 const root=document.getElementById('categories');
-
 categories.forEach((cat,i)=>{
-const section=document.createElement('section');
-section.className='category';
-const h=document.createElement('h2');
-h.textContent=`${i+1}. ${cat.name}`;
-const p=document.createElement('p');
-p.className='desc';
-p.textContent=cat.description;
-section.append(h,p);
-
-[['Nombre del participante','Nombre completo'],['Sector','Escribe el sector al que pertenece']].forEach(([label,placeholder],j)=>{
-const wrap=document.createElement('div');
-wrap.className='field';
-const lab=document.createElement('label');
-lab.htmlFor=`c${i}-${j}`;
-lab.innerHTML=`<span class="number">${j+1}.</span>${label}`;
-const input=document.createElement('input');
-input.id=`c${i}-${j}`;
-input.name=`c${i}-${j}`;
-input.type='text';
-input.maxLength=100;
-input.required=true;
-input.autocomplete='off';
-input.placeholder=placeholder;
-wrap.append(lab,input);
-section.append(wrap);
+ const section=document.createElement('section');section.className='category';
+ const head=document.createElement('div');head.className='category-head';
+ const number=document.createElement('span');number.className='number';number.textContent=String(i+1).padStart(2,'0');
+ const title=document.createElement('h2');title.textContent=cat.name;head.append(number,title);
+ const desc=document.createElement('p');desc.className='desc';desc.textContent=cat.description;
+ const candidates=document.createElement('div');candidates.className='candidates';
+ cat.finalists.forEach((person,j)=>{
+  const label=document.createElement('label');label.className='candidate';
+  const radio=document.createElement('input');radio.type='radio';radio.name=`category-${i}`;radio.value=String(j);radio.setAttribute('aria-label',`${person.name}, ${person.sector}`);
+  const copy=document.createElement('span');copy.className='candidate-copy';
+  const name=document.createElement('span');name.className='candidate-name';name.textContent=person.name;
+  const sector=document.createElement('span');sector.className='candidate-sector';sector.textContent=person.sector;
+  copy.append(name,sector);label.append(radio,copy);candidates.append(label);
+ });
+ section.append(head,desc,candidates);root.append(section);
 });
-root.append(section);
-});
-
 const review=document.getElementById('review');
-
 document.getElementById('reviewBtn').addEventListener('click',()=>{
-const data=[];
-let firstInvalid=null;
-
-categories.forEach((cat,i)=>{
-const name=document.getElementById(`c${i}-0`);
-const sector=document.getElementById(`c${i}-1`);
-
-if(!name.value.trim()||!sector.value.trim())
-firstInvalid=firstInvalid||(!name.value.trim()?name:sector);
-
-data.push({
-category:cat.name,
-name:name.value.trim(),
-sector:sector.value.trim()
+ const selections=[];let missing=-1;
+ categories.forEach((cat,i)=>{const chosen=document.querySelector(`input[name="category-${i}"]:checked`);if(!chosen&&missing===-1)missing=i;selections.push({category:cat.name,person:chosen?cat.finalists[Number(chosen.value)]:null});});
+ if(missing!==-1){alert(`Selecciona un finalista en la categoría: ${categories[missing].name}.`);document.querySelectorAll('.category')[missing].scrollIntoView({behavior:'smooth',block:'center'});return;}
+ const summary=document.getElementById('summary');summary.replaceChildren();
+ selections.forEach(item=>{const div=document.createElement('div');div.className='review-item';const strong=document.createElement('strong');strong.textContent=item.category;const span=document.createElement('span');span.textContent=`${item.person.name} · ${item.person.sector}`;div.append(strong,span);summary.append(div);});
+ review.style.display='block';review.scrollIntoView({behavior:'smooth',block:'start'});
 });
-});
-
-if(firstInvalid){
-firstInvalid.focus();
-firstInvalid.scrollIntoView({behavior:'smooth',block:'center'});
-alert('Completa el nombre y el sector en las seis categorías para revisar tu votación.');
-return;
-}
-
-const summary=document.getElementById('summary');
-summary.replaceChildren();
-
-data.forEach(item=>{
-const div=document.createElement('div');
-div.className='review-item';
-const strong=document.createElement('strong');
-strong.textContent=item.category;
-const span=document.createElement('span');
-span.textContent=`Nombre: ${item.name} · Sector: ${item.sector}`;
-div.append(strong,span);
-summary.append(div);
-});
-
-review.style.display='block';
-review.scrollIntoView({behavior:'smooth',block:'start'});
-});
-
-document.getElementById('editBtn').addEventListener('click',()=>{
-review.style.display='none';
-document.getElementById('voteForm').scrollIntoView({behavior:'smooth'});
-});
-
-document.getElementById('confirmBtn').addEventListener('click',()=>{
-alert('Esta es una vista previa del formulario. La recepción de votos se habilitará al conectar la base de datos.');
-});
-
-document.getElementById('clearBtn').addEventListener('click',()=>{
-review.style.display='none';
-});
+document.getElementById('editBtn').addEventListener('click',()=>{review.style.display='none';document.getElementById('voteForm').scrollIntoView({behavior:'smooth'});});
+document.getElementById('confirmBtn').addEventListener('click',()=>{alert('¡Gracias por participar! Esta es una demostración: todavía no se registró ningún voto.');});
+document.getElementById('clearBtn').addEventListener('click',()=>{review.style.display='none';});
 </script>
 </body>
 </html>
-
