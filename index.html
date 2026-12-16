@@ -9,6 +9,7 @@
 <style>
 :root{--black:#080808;--panel:#111;--panel2:#181818;--white:#fff;--soft:#d8d8d8;--gold:#d8ad45;--gold-light:#f7df91;--gold-dark:#8f681e;--line:#60491e;--muted:#aaa}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{margin:0;background:radial-gradient(ellipse at 50% 0,#29231a 0,#111 34%,#050505 78%);color:var(--white);font-family:Arial,Helvetica,sans-serif}
 .hero{width:min(1200px,100%);margin:0 auto;padding:0 12px}
@@ -54,7 +55,11 @@ footer .reference{display:block;color:var(--gold-light);font-weight:bold;font-si
 </style>
 </head>
 <body>
-<header class="hero"><img src="assets/encabezado-negro-dorado.png" alt="Premios Vestidos de Gloria, Red Juvenil 2026. Cuatro categorías de premiación."></header>
+
+<header class="hero">
+<img src="assets/encabezado-negro-dorado.png" alt="Premios Vestidos de Gloria, Red Juvenil 2026. Cuatro categorías de premiación.">
+</header>
+
 <main>
 <section class="intro">
 <div class="eyebrow">RED JUVENIL · EDICIÓN 2026</div>
@@ -62,13 +67,19 @@ footer .reference{display:block;color:var(--gold-light);font-weight:bold;font-si
 <p>En cada categoría elige a <b>un solo finalista</b>. Puedes votar en las cuatro categorías antes de revisar y confirmar tu selección.</p>
 <span class="status">UNA ELECCIÓN POR CATEGORÍA</span>
 </section>
-<form id="voteForm">
+
+<p class="note" id="nomineeStatus" role="status">Cargando nominados…</p>
+
+<button class="btn secondary" id="reloadNominees" type="button" hidden style="margin:12px auto">ACTUALIZAR NOMINADOS</button>
+
+<form id="voteForm" hidden>
 <div id="categories"></div>
 <div class="actions">
 <button class="btn primary" type="button" id="reviewBtn">REVISAR MI VOTACIÓN</button>
 <button class="btn secondary" type="reset" id="clearBtn">LIMPIAR SELECCIONES</button>
 </div>
 </form>
+
 <section class="review" id="review" aria-live="polite">
 <h2>Revisa tus elecciones</h2>
 <div id="summary"></div>
@@ -78,75 +89,267 @@ footer .reference{display:block;color:var(--gold-light);font-weight:bold;font-si
 <button class="btn primary" type="button" id="confirmBtn">CONFIRMAR VOTACIÓN</button>
 </div>
 </section>
-<p class="note">Los nombres de los finalistas se cargarán cuando termine la encuesta presencial.</p>
 </main>
+
 <footer>
 <strong>PREMIOS VESTIDOS DE GLORIA</strong>
 <div class="tagline">RED JUVENIL 2026 · VOTA · CELEBRA · COMPARTE</div>
 <span class="verse">“Porque para Dios, tú también eres parte de su gran historia”.</span>
 <span class="reference">JEREMÍAS 29:11</span>
 </footer>
+
 <script>
-/*
-  PARA CARGAR A LOS FINALISTAS:
-  Sustituye los textos "Finalista 1", "Finalista 2" y "Finalista 3"
-  por los nombres reales.
-  No cambies los identificadores ni la estructura del arreglo.
-*/
+
 const categories = [
- {name:'Mejor outfit (hombre)',description:'Reconoce al participante que destaca por su estilo, combinación de prendas, porte y presentación personal.',finalists:[{name:'Finalista 1'},{name:'Finalista 2'},{name:'Finalista 3'}]},
- {name:'Mejor outfit (mujer)',description:'Reconoce a la participante que destaca por su estilo, combinación de prendas, porte y presentación personal.',finalists:[{name:'Finalista 1'},{name:'Finalista 2'},{name:'Finalista 3'}]},
- {name:'El joven más destacado',description:'Reconoce al joven que sobresale por su participación, compromiso, actitud y aportación positiva a la Red Juvenil.',finalists:[{name:'Finalista 1'},{name:'Finalista 2'},{name:'Finalista 3'}]},
- {name:'La mejor sonrisa',description:'Reconoce a la persona cuya sonrisa transmite alegría, calidez y buena energía durante la celebración.',finalists:[{name:'Finalista 1'},{name:'Finalista 2'},{name:'Finalista 3'}]}
+{
+name:'Mejor outfit (hombre)',
+description:'Reconoce al participante que destaca por su estilo, combinación de prendas, porte y presentación personal.',
+finalists:[]
+},
+{
+name:'Mejor outfit (mujer)',
+description:'Reconoce a la participante que destaca por su estilo, combinación de prendas, porte y presentación personal.',
+finalists:[]
+},
+{
+name:'El joven más destacado',
+description:'Reconoce al joven que sobresale por su participación, compromiso, actitud y aportación positiva a la Red Juvenil.',
+finalists:[]
+},
+{
+name:'La mejor sonrisa',
+description:'Reconoce a la persona cuya sonrisa transmite alegría, calidez y buena energía durante la celebración.',
+finalists:[]
+}
 ];
+
 const root=document.getElementById('categories');
+
+function renderCategories(){
+root.replaceChildren();
+
 categories.forEach((cat,i)=>{
- const section=document.createElement('section');section.className='category';
- const head=document.createElement('div');head.className='category-head';
- const number=document.createElement('span');number.className='number';number.textContent=String(i+1).padStart(2,'0');
- const title=document.createElement('h2');title.textContent=cat.name;head.append(number,title);
- const desc=document.createElement('p');desc.className='desc';desc.textContent=cat.description;
- const candidates=document.createElement('div');candidates.className='candidates';
+ const section=document.createElement('section');
+ section.className='category';
+
+ const head=document.createElement('div');
+ head.className='category-head';
+
+ const number=document.createElement('span');
+ number.className='number';
+ number.textContent=String(i+1).padStart(2,'0');
+
+ const title=document.createElement('h2');
+ title.textContent=cat.name;
+ head.append(number,title);
+
+ const desc=document.createElement('p');
+ desc.className='desc';
+ desc.textContent=cat.description;
+
+ const candidates=document.createElement('div');
+ candidates.className='candidates';
+
  cat.finalists.forEach((person,j)=>{
-  const label=document.createElement('label');label.className='candidate';
-  const radio=document.createElement('input');radio.type='radio';radio.name=`category-${i}`;radio.value=String(j);radio.setAttribute('aria-label',person.name);
-  const copy=document.createElement('span');copy.className='candidate-copy';
-  const name=document.createElement('span');name.className='candidate-name';name.textContent=person.name;
-  copy.append(name);label.append(radio,copy);candidates.append(label);
+  const label=document.createElement('label');
+  label.className='candidate';
+
+  const radio=document.createElement('input');
+  radio.type='radio';
+  radio.name=`category-${i}`;
+  radio.value=String(j);
+  radio.setAttribute('aria-label',person.name);
+
+  const copy=document.createElement('span');
+  copy.className='candidate-copy';
+
+  const name=document.createElement('span');
+  name.className='candidate-name';
+  name.textContent=person.name;
+
+  copy.append(name);
+  label.append(radio,copy);
+  candidates.append(label);
  });
- section.append(head,desc,candidates);root.append(section);
+
+ section.append(head,desc,candidates);
+ root.append(section);
 });
+}
+
 const review=document.getElementById('review');
 let pendingVotes=[];
 let sending=false;
 let completed=false;
+
+const api='https://umleruthuxcewuionygy.supabase.co/rest/v1/';
+const publicKey='sb_publishable_L63AKJ6uqFy6wSlsiIburA_HG3_gLZm';
+
+const nomineeStatus=document.getElementById('nomineeStatus');
+const reloadNominees=document.getElementById('reloadNominees');
+
+let loading=false;
+
+async function loadNominees(){
+ if(loading||sending||completed)return;
+
+ loading=true;
+ reloadNominees.hidden=true;
+ nomineeStatus.textContent='Cargando nominados…';
+
+ try{
+  const response=await fetch(api+'nominados?select=categoria,nombre1,nombre2,nombre3',{
+   headers:{apikey:publicKey},
+   cache:'no-store'
+  });
+
+  if(!response.ok)throw new Error('HTTP '+response.status);
+
+  const rows=await response.json();
+  const groups=categories.map(cat=>rows.find(r=>r.categoria===cat.name));
+
+  if(!groups.every(r=>r&&[r.nombre1,r.nombre2,r.nombre3].every(n=>typeof n==='string'&&n.trim()))){
+   nomineeStatus.textContent='Estamos esperando los nombres de los nominados. Presiona Actualizar nominados cuando termine la encuesta.';
+   reloadNominees.hidden=false;
+   return;
+  }
+
+  categories.forEach((cat,i)=>{
+   const r=groups[i];
+   cat.finalists=[r.nombre1,r.nombre2,r.nombre3].map(name=>({name}));
+  });
+
+  renderCategories();
+  document.getElementById('voteForm').hidden=false;
+  nomineeStatus.textContent='';
+
+ }catch(error){
+  console.error(error);
+  nomineeStatus.textContent='No pudimos cargar los nominados. Verifica tu conexión e inténtalo nuevamente.';
+  reloadNominees.hidden=false;
+ }finally{
+  loading=false;
+ }
+}
+
+reloadNominees.addEventListener('click',loadNominees);
+
 document.getElementById('reviewBtn').addEventListener('click',()=>{
- const selections=[];let missing=-1;
- categories.forEach((cat,i)=>{const chosen=document.querySelector(`input[name="category-${i}"]:checked`);if(!chosen&&missing===-1)missing=i;selections.push({category:cat.name,person:chosen?cat.finalists[Number(chosen.value)]:null});});
- if(missing!==-1){alert(`Selecciona un finalista en la categoría: ${categories[missing].name}.`);document.querySelectorAll('.category')[missing].scrollIntoView({behavior:'smooth',block:'center'});return;}
- pendingVotes=selections.map(item=>({categoria:item.category,nombre:item.person.name}));
- const summary=document.getElementById('summary');summary.replaceChildren();
- selections.forEach(item=>{const div=document.createElement('div');div.className='review-item';const strong=document.createElement('strong');strong.textContent=item.category;const span=document.createElement('span');span.textContent=item.person.name;div.append(strong,span);summary.append(div);});
- review.style.display='block';review.scrollIntoView({behavior:'smooth',block:'start'});
+ const selections=[];
+ let missing=-1;
+
+ categories.forEach((cat,i)=>{
+  const chosen=document.querySelector(`input[name="category-${i}"]:checked`);
+  if(!chosen&&missing===-1)missing=i;
+
+  selections.push({
+   category:cat.name,
+   person:chosen?cat.finalists[Number(chosen.value)]:null
+  });
+ });
+
+ if(missing!==-1){
+  alert(`Selecciona un finalista en la categoría: ${categories[missing].name}.`);
+  document.querySelectorAll('.category')[missing].scrollIntoView({
+   behavior:'smooth',
+   block:'center'
+  });
+  return;
+ }
+
+ pendingVotes=selections.map(item=>({
+  categoria:item.category,
+  nombre:item.person.name
+ }));
+
+ const summary=document.getElementById('summary');
+ summary.replaceChildren();
+
+ selections.forEach(item=>{
+  const div=document.createElement('div');
+  div.className='review-item';
+
+  const strong=document.createElement('strong');
+  strong.textContent=item.category;
+
+  const span=document.createElement('span');
+  span.textContent=item.person.name;
+
+  div.append(strong,span);
+  summary.append(div);
+ });
+
+ review.style.display='block';
+ review.scrollIntoView({behavior:'smooth',block:'start'});
 });
-document.getElementById('editBtn').addEventListener('click',()=>{review.style.display='none';document.getElementById('voteForm').scrollIntoView({behavior:'smooth'});});
+
+document.getElementById('editBtn').addEventListener('click',()=>{
+ review.style.display='none';
+ document.getElementById('voteForm').scrollIntoView({behavior:'smooth'});
+});
+
 const confirmBtn=document.getElementById('confirmBtn');
-const status=document.createElement('p');status.className='note';status.setAttribute('role','status');confirmBtn.parentElement.after(status);
-document.getElementById('voteForm').addEventListener('change',()=>{review.style.display='none';pendingVotes=[];});
+const status=document.createElement('p');
+status.className='note';
+status.setAttribute('role','status');
+confirmBtn.parentElement.after(status);
+
+document.getElementById('voteForm').addEventListener('change',()=>{
+ review.style.display='none';
+ pendingVotes=[];
+});
+
 confirmBtn.addEventListener('click',async()=>{
  if(sending||completed||pendingVotes.length!==categories.length)return;
- sending=true;status.textContent='Enviando tus votos…';
- const controls=[...document.querySelectorAll('#voteForm input,#voteForm button,#editBtn,#confirmBtn')];controls.forEach(el=>el.disabled=true);
+
+ sending=true;
+ status.textContent='Enviando tus votos…';
+
+ const controls=[...document.querySelectorAll('#voteForm input,#voteForm button,#editBtn,#confirmBtn')];
+ controls.forEach(el=>el.disabled=true);
+
  try{
-  const response=await fetch('https://umleruthuxcewuionygy.supabase.co/rest/v1/votos',{
-   method:'POST',headers:{'apikey':'sb_publishable_L63AKJ6uqFy6wSlsiIburA_HG3_gLZm','Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(pendingVotes)
+  const response=await fetch(api+'votos',{
+   method:'POST',
+   headers:{
+    'apikey':publicKey,
+    'Content-Type':'application/json',
+    'Prefer':'return=minimal'
+   },
+   body:JSON.stringify(pendingVotes)
   });
-  if(!response.ok)throw new Error(await response.text());
-  completed=true;status.textContent='¡Gracias por participar! Tus votos se registraron correctamente.';confirmBtn.textContent='VOTACIÓN REGISTRADA';
- }catch(error){console.error(error);status.textContent='No pudimos confirmar el registro. Consulta al organizador antes de volver a enviar tus votos.';}
- finally{sending=false;if(!completed)controls.forEach(el=>el.disabled=false);}
+
+  if(!response.ok){
+   const err=await response.text();
+
+   if(response.status===403){
+    status.textContent='La votación no se registró. Actualiza la página para consultar los nominados actuales.';
+    return;
+   }
+
+   throw new Error(err);
+  }
+
+  completed=true;
+  status.textContent='¡Gracias por participar! Tus votos se registraron correctamente.';
+  confirmBtn.textContent='VOTACIÓN REGISTRADA';
+
+ }catch(error){
+  console.error(error);
+  status.textContent='No pudimos confirmar el registro. Consulta al organizador antes de volver a enviar tus votos.';
+ }finally{
+  sending=false;
+  if(!completed)controls.forEach(el=>el.disabled=false);
+ }
 });
-document.getElementById('clearBtn').addEventListener('click',()=>{review.style.display='none';pendingVotes=[];});
+
+document.getElementById('clearBtn').addEventListener('click',()=>{
+ review.style.display='none';
+ pendingVotes=[];
+});
+
+loadNominees();
+
 </script>
 </body>
 </html>
