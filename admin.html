@@ -1,0 +1,296 @@
+ 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administración | Vestidos de Gloria</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+background:#080808;
+color:#fff;
+font-family:Arial,sans-serif;
+}
+main{
+max-width:900px;
+margin:auto;
+padding:24px 16px;
+}
+header{text-align:center;margin-bottom:30px}
+h1,h2,h3{color:#e8cc80}
+h1{font-family:Georgia,serif}
+.subtitulo{
+color:#c7a34d;
+letter-spacing:3px;
+font-size:12px;
+}
+.panel{
+background:#121212;
+border:1px solid #80652e;
+border-radius:18px;
+padding:22px;
+margin-bottom:20px;
+}
+input,button{
+width:100%;
+padding:15px;
+border-radius:10px;
+font-size:16px;
+margin:8px 0;
+}
+input{
+background:#1b1b1b;
+border:1px solid #66552e;
+color:white;
+}
+button{
+background:linear-gradient(110deg,#a77b29,#f4dc91,#bc9039);
+color:#080808;
+border:0;
+font-weight:bold;
+cursor:pointer;
+}
+button:disabled{opacity:.5}
+.secundario{
+background:#1b1b1b;
+color:white;
+border:1px solid #80652e;
+}
+.total{
+font-size:52px;
+color:#f4dc91;
+font-weight:bold;
+text-align:center;
+}
+.centrado{text-align:center}
+.muted{color:#aaa;font-size:14px}
+.fila{
+display:flex;
+justify-content:space-between;
+gap:12px;
+margin-top:18px;
+}
+.barra{
+background:#292929;
+height:13px;
+border-radius:10px;
+overflow:hidden;
+margin-top:8px;
+}
+.relleno{
+background:linear-gradient(90deg,#a77b29,#f4dc91);
+height:100%;
+border-radius:10px;
+}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div style="font-size:42px">👑</div>
+<h1>PREMIOS VESTIDOS DE GLORIA</h1>
+<p class="subtitulo">RED JUVENIL 2026</p>
+<p class="muted">Panel de administración</p>
+</header>
+
+<section id="login" class="panel">
+<h2>Acceso privado</h2>
+<form id="formulario">
+<input id="correo" type="email"
+placeholder="Correo electrónico" required>
+<input id="clave" type="password"
+placeholder="Contraseña" required>
+<button id="entrar" type="submit">
+INICIAR SESIÓN
+</button>
+</form>
+<p id="mensaje" role="status"></p>
+</section>
+
+<section id="dashboard" hidden>
+<div class="panel centrado">
+<h2>Total de votos registrados</h2>
+<div class="total" id="total">0</div>
+<p class="muted">Votos individuales por categoría</p>
+</div>
+
+<button id="actualizar">
+ACTUALIZAR RESULTADOS
+</button>
+<p id="estado" class="muted" role="status"></p>
+<div id="resultados"></div>
+
+<button id="salir" class="secundario">
+CERRAR SESIÓN
+</button>
+</section>
+</main>
+
+<script>
+const db = window.supabase.createClient(
+'https://umleruthuxcewuionygy.supabase.co',
+'sb_publishable_L63AKJ6uqFy6wSlsiIburA_HG3_gLZm'
+);
+
+const ADMIN = '49617b0c-0b4d-49e9-987a-6f6e4858e1b1';
+const $ = id => document.getElementById(id);
+
+const categorias = [
+'Mejor outfit (hombre)',
+'Mejor outfit (mujer)',
+'El joven más destacado',
+'La mejor sonrisa'
+];
+
+function elemento(tag, texto, clase){
+const e = document.createElement(tag);
+if(texto !== undefined) e.textContent = texto;
+if(clase) e.className = clase;
+return e;
+}
+
+function ocultarPanel(){
+$('dashboard').hidden = true;
+$('login').hidden = false;
+$('resultados').replaceChildren();
+$('total').textContent = '0';
+}
+
+async function mostrarSesion(session){
+if(!session || session.user.id !== ADMIN){
+ocultarPanel();
+if(session){
+await db.auth.signOut();
+$('mensaje').textContent = 'Acceso no autorizado.';
+}
+return;
+}
+$('login').hidden = true;
+$('dashboard').hidden = false;
+await cargarResultados();
+}
+
+$('formulario').addEventListener('submit',async e=>{
+e.preventDefault();
+$('entrar').disabled = true;
+$('mensaje').textContent = 'Verificando acceso...';
+try{
+const {data,error} = await db.auth.signInWithPassword({
+email:$('correo').value.trim(),
+password:$('clave').value
+});
+if(error) throw error;
+$('clave').value = '';
+$('mensaje').textContent = '';
+await mostrarSesion(data.session);
+}catch(error){
+$('mensaje').textContent =
+'No fue posible iniciar sesión. Verifica tus datos.';
+}finally{
+$('entrar').disabled = false;
+}
+});
+
+async function cargarResultados(){
+$('actualizar').disabled = true;
+$('estado').textContent = 'Cargando resultados...';
+try{
+const {data:sesion} = await db.auth.getSession();
+if(sesion.session?.user.id !== ADMIN){
+ocultarPanel();
+return;
+}
+
+let votos = [];
+let inicio = 0;
+const limite = 500;
+
+while(true){
+const {data,error} = await db
+.from('votos')
+.select('id,categoria,nombre')
+.order('id')
+.range(inicio,inicio+limite-1);
+
+if(error) throw error;
+votos.push(...data);
+if(data.length < limite) break;
+inicio += limite;
+}
+
+$('total').textContent = votos.length;
+$('resultados').replaceChildren();
+
+for(const categoria of categorias){
+const lista = votos.filter(v=>v.categoria===categoria);
+const conteo = new Map();
+
+for(const voto of lista){
+const nombre = voto.nombre || 'Sin nombre';
+conteo.set(nombre,(conteo.get(nombre)||0)+1);
+}
+
+const ordenados = [...conteo.entries()]
+.sort((a,b)=>b[1]-a[1]);
+
+const panel = elemento('section',undefined,'panel');
+panel.append(elemento('h2',categoria));
+panel.append(elemento('p',lista.length+' votos','muted'));
+
+if(!ordenados.length){
+panel.append(elemento('p','Sin votos registrados'));
+}
+
+for(const [nombre,cantidad] of ordenados){
+const porcentaje = cantidad/lista.length*100;
+const fila = elemento('div',undefined,'fila');
+fila.append(elemento('span',nombre));
+fila.append(elemento('strong',
+cantidad+' votos · '+porcentaje.toFixed(1)+'%'));
+
+const barra = elemento('div',undefined,'barra');
+const relleno = elemento('div',undefined,'relleno');
+relleno.style.width = porcentaje+'%';
+barra.append(relleno);
+panel.append(fila,barra);
+}
+$('resultados').append(panel);
+}
+
+$('estado').textContent =
+'Última actualización: '+new Date().toLocaleString('es-MX');
+
+}catch(error){
+$('estado').textContent =
+'Error al consultar los votos: '+error.message;
+}finally{
+$('actualizar').disabled = false;
+}
+}
+
+$('actualizar').onclick = cargarResultados;
+
+$('salir').onclick = async ()=>{
+const {error} = await db.auth.signOut();
+if(error){
+$('estado').textContent = 'No se pudo cerrar sesión.';
+return;
+}
+ocultarPanel();
+$('mensaje').textContent = 'Sesión cerrada.';
+};
+
+db.auth.getSession().then(({data})=>{
+mostrarSesion(data.session);
+});
+
+db.auth.onAuthStateChange((event)=>{
+if(event==='SIGNED_OUT') ocultarPanel();
+});
+</script>
+</body>
+</html>
